@@ -10,5 +10,5 @@ There is a file history so nothing bad can happens.
 
 # Current drafts
 
-## [GitHub Actions: a New Hope in YAML Wasteland](Github-Actions-Yaml-2-Kotlin)
+See on the right.
 
