@@ -1,0 +1,94 @@
+{
+  "main": {
+    "id": "d197eae6c1c2f3fe",
+    "type": "split",
+    "children": [
+      {
+        "id": "891f18708cbb17e8",
+        "type": "leaf",
+        "state": {
+          "type": "markdown",
+          "state": {
+            "file": "Github Actions Yaml 2 Kotlin.md",
+            "mode": "source"
+          }
+        }
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "c5bd240342b3cbbd",
+    "type": "split",
+    "children": [
+      {
+        "id": "db9cb735f44cdc4b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "99d7694bfef2a704",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {}
+            }
+          },
+          {
+            "id": "e86909453755fafa",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "2b0834729ca71dba",
+    "type": "split",
+    "children": [
+      {
+        "id": "d663db355a1b9d2c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "250ee439313664cb",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Github Actions Yaml 2 Kotlin.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "active": "891f18708cbb17e8",
+  "lastOpenFiles": [
+    "Github Actions Yaml 2 Kotlin.md",
+    "Home.md"
+  ]
+}
