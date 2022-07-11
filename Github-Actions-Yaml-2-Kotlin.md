@@ -172,7 +172,7 @@ steps:
       fetch-depth: 0
 ```
 
-There are two issues here: 
+There are three issues here: 
 - `branch` looks like a valid parameter, but it isn't
 - I have no idea what the magic value for `fetch-depth` means
 - v4 doesn't exist yet
