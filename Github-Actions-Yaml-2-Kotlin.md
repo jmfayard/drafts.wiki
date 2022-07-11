@@ -2,7 +2,7 @@
 
 The **main superpower** of a programmer is **her ability to automate almost everything.** That's where GitHub Actions shines... **if** you can write with confidence a **GitHub Workflow** in **YAML** to solve **your particular problem.** That's a big **if**. But if you can't, there is still **hope**.
 
-Let me introduce you to an open-source project started by Piotr Krzemiński and to which I contributed a lot in the last months 👨🏻‍💻
+Let me introduce you to an open-source project started by [Piotr Krzemiński](https://github.com/krzema12) and to which I contributed a lot in the last months 👨🏻‍💻
 
 {% embed https://github.com/krzema12/github-actions-kotlin-dsl %}
 
@@ -37,7 +37,7 @@ The **main superpower** of a programmer is **her ability to automate almost ever
 
 Since that's precisely what GitHub Actions is for, all good right?
 
-Unfortunately **most people can't write with confidence a GitHub workflow solving their particular problem**:  And that's because YAML is bad programming language - see below.
+Unfortunately **most people struggle to write a GitHub workflow solving their particular problem**:  And that's because YAML is bad programming language - see below.
 
 So instead we resort to **copy/paste programming**, trying to find someone that has already spent the time writing a workflow to solve a problem hopefully similar to ours.
 
@@ -79,7 +79,7 @@ If it walks like a duck and it quacks like a duck, then it must be a duck.
 
 > The issue here is that YAML was never designed for this
 
-Therefore support in your IDE is very poor. Also you don't know YAML well, so you will waste time messing with its syntax.
+Therefore support in your IDE is quite poor. They do try to help but it's nowhere as good as with an actual programming language. Also the reason that YAML looks fancier than JSON is that its rules are less simple, but which means you are more likely to screw up.
 
 Most importantly:
 
@@ -111,8 +111,7 @@ Which syntax is the correct one?
 
 This time there is no debate. The simple existence of a type system makes all sort of tiny mistakes disappear!
 
-The library also guarantees that whatever content it produces is valid YAML
-... good luck with that if you edit the YAML manually.
+The library also guarantees that whatever content it produces is valid YAML. No more waiting for the CI to produce a `MalformedYamlError`...
 
 In addition there are runtime checks that will fail on you now and quickly, instead of failing slowly and later.
 
@@ -124,7 +123,7 @@ on:
    - cron: '7 42 * * 7'  
 jobs:  
   "git checkout":  
-    runs-on: "ubuntu latest"  
+    runs-on: "ubuntu_latest"  
     steps:  
       - id: step-0  
         name: First: git checkout
@@ -150,7 +149,7 @@ val workflow = workflow(
 ) {
     job(
     id = "git checkout",  // 5. runtime error: space not allowed in a job id
-    runsOn = UbuntuLatest // 6. compile error: "ubuntu latest" was invalid
+    runsOn = ubuntu_latest // 6. compile error: should be UbuntuLatest
     ) {  
         // 7. runtime error: semicolon not allowed here
         uses(name = "First: Check out", action = CheckoutV3())  
@@ -167,7 +166,7 @@ Have a look a how this action is configured:
 steps:  
   - id: step-0  
     name: git check out  
-    uses: actions/checkout@v3  
+    uses: actions/checkout@v4  
     with:  
       branch: main  
       fetch-depth: 0
@@ -176,6 +175,7 @@ steps:
 There are two issues here: 
 - `branch` looks like a valid parameter, but it isn't
 - I have no idea what the magic value for `fetch-depth` means
+- v4 doesn't exist yet
 
 Let's see the Kotlin version:
 
@@ -183,6 +183,7 @@ Let's see the Kotlin version:
 
 - Here we see clearly that `branch` is wrong, and auto-complete tells us to use `ref` instead
 - `F1: Documentation`  allows us to see the documentation, and the special values have a name.
+- `CheckoutV4` wouldn't even compile
 
 At the time I write those words, we have [89 supported action wrappers](https://krzema12.github.io/github-actions-kotlin-dsl/supported-actions/)
 
@@ -212,10 +213,10 @@ I had the same concern.
 
 And then a diabolic idea was born in my mind:
 
-> Right so we can have a Kotlin script that writes some YAML
-> But could we take the existing YAML and generate its Kotlin script like a child would give birth to its parent?
+> Right so we can have a Kotlin script that generates its YAML version.
+> But could we take the existing YAML and generate the Kotlin script that would generate itself? A bit like a child who would give birth to its parent?
 
-As it turns out it's possible, and after some intense hacking, the **script-generator was born**
+As it turns out it's possible, and after some intense hacking, the **script-generator was born**. It allows you to automate your migration to Kotlin.
 
 You run something like:
 
@@ -226,7 +227,7 @@ Run it with: ./build.main.kts
 The resulting YAML file with be available at build.yaml
 ```
 
-Once you have done that, you a semantic diff between the original YAML and the one produced by your new script with https://yamldiff.com/
+You can then make sure the new YAML is equivalent to the old one by doing a semantic diff with https://yamldiff.com/
 
 I won't go in all the details: [read the friendly documentation](https://krzema12.github.io/github-actions-kotlin-dsl/user-guide/script-generator/)
 
@@ -239,13 +240,11 @@ My main concern was: how do you scale that up?
 
 There are dozens and dozens of GitHub Actions. And they have new release adding or deprecating parameters all the time.
 
-The answer: the maintainer Piotr Krzemiński and I introduced  **automatic code generation**
+The answer: the maintainer Piotr Krzemiński and I introduced  **automatic  generation of the action wrappers**.
 
 - The wrapper generator... takes an action like [`Vampire/setup-wsl@1`](https://github.com/Vampire/setup-wsl)
 - It downloads its [action.yml](https://github.com/krzema12/setup-wsl/blob/master/action.yml ) file (required by GitHub), which contains all the inputs and outputs parameters along with their description
-- The only thing missing is the type of each parameter. 
-- We introduced a new file [action-types.yml](https://github.com/krzema12/github-actions-kotlin-dsl/blob/main/generated-action-types/README.md) that contains them
-- From those two files, we generate a wrapper for this action the file [actions.vampire.VampireV1](https://github.com/krzema12/github-actions-kotlin-dsl/blob/3ce2026c8f40b00625f7400a1fc937a4200fbf34/library/src/gen/kotlin/it/krzeminski/githubactions/actions/vampire/SetupWslV1.kt#L15-L100) 
+- From those two files, we generate a wrapper for this action the file [vampire.SetupWslV1](https://github.com/krzema12/github-actions-kotlin-dsl/blob/3ce2026c8f40b00625f7400a1fc937a4200fbf34/library/src/gen/kotlin/it/krzeminski/githubactions/actions/vampire/SetupWslV1.kt#L15-L100) 
 - This generation is done with the [KotlinPoet](https://github.com/square/kotlinpoet) library. That's also what powers the script-generator from the previous paragraph.
 
 Creating this wrapper generator was a lot of work but it is worth it:
@@ -259,7 +258,7 @@ The other thing that allows us to scale up with our limited time to the challeng
 We are the first users of our library, and leverage the power of GitHub Actions:
 
 - to check whether some existing wrappers needs to be udpated (new parameter for example).
-- to check wheter a new version is available for an existing wrapper (V2 to V3).
+- to check wheter a new major version is available for an existing wrapper (V2 to V3).
 - to automate the release of our library.
 - as the CI on our PRs
 
@@ -281,6 +280,8 @@ The only thing is that you need to install [IntelliJ IDEA Community Edition](htt
 
 The YAML and the Kotlin will get out of sync if you don't run the Kotlin script before committing it, if you forget to commit the YAML file, or if you edit the YAML file directly. We have a consistency check to fail early when that's the case. Just use `workflow.writeToFile(addConsistencyCheck = true)`. The trade-off is that the CI will be something like 15s slower.
 
+GitHub's YAML has a huge number of features so you may stumble upon one not supported by the library yet. We have a [type-unsafe alternative](https://krzema12.github.io/github-actions-kotlin-dsl/user-guide/compensating-librarys-missing-features/) to compensante those gaps. You can also look at [open issues](https://github.com/krzema12/github-actions-kotlin-dsl/issues?q=is%3Aissue+is%3Aopen+%5BCore+feature+request%5D) or create your own.
+
 IntelliJ does not support Kotlin Scripts as well it does normal Kotlin programming.  Hopefully this gets better with time.
 
 Compiling and running a Kotlin script is slower than you are used to with an interpreted language like Python or JavaScript. But it's still two orders of magnitude faster than having to commit, push and wait 10 minutes on the CI.
@@ -289,6 +290,13 @@ If you use it in a team, you have to make sure that your colleagues undertand th
 
 You are welcome to send them a link to my article :)
 
+## I'm a GitHub Action maintainer, can I help?
+
+Yes!
+
+The one thing missing from the `action.yml` spec is the type of each input parameter. We are currently [adding this information in our repository](https://github.com/krzema12/github-actions-kotlin-dsl/blob/main/generated-action-types/README.md) but it would be much better if it could live in your own repository in a `action-types.yml` file as [some nice earlly adopters already do](https://github.com/krzema12/github-actions-typing/network/dependents).
+
+Please see https://github.com/krzema12/github-actions-typing
 
 ## Links
 - GitHub: https://github.com/krzema12/github-actions-kotlin-dsl
