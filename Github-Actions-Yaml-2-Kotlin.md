@@ -8,6 +8,7 @@ Let me introduce you to an open-source project started by Piotr Krzemiński and 
 
 ## What does `github-actions-kotlin-dsl`?
 <img width="1440" alt="what-is-github-action kts" src="https://user-images.githubusercontent.com/459464/178108255-ce787d5c-75b7-417a-86f5-0a6ff5aad55a.png">
+
 `github-actions-kotlin-dsl`(\*) is a library that allow you to generate a GitHub Workflow for Kotlin Actions in a type-safe way.
 
 <small>(*) I know that's quite a mouthful. I personally call it `github-actions.kts`</small>
