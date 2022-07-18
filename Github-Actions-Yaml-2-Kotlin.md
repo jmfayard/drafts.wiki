@@ -1,8 +1,7 @@
 # GitHub Actions: a New Hope in YAML Wasteland
-
 The **main superpower** of a programmer is **her ability to automate almost everything.** That's where GitHub Actions shines... **if** you can write with confidence a **GitHub Workflow** in **YAML** to solve **your particular problem.** That's a big **if**. But if you can't, there is still **hope**.
 
-Let me introduce you to an open-source project started by [Piotr Krzemiński](https://github.com/krzema12) and to which I contributed a lot in the last months 👨🏻‍💻
+Let me introduce you to an open-source project started by Piotr Krzemiński and to which I contributed a lot in the last months 👨🏻‍💻
 
 {% embed https://github.com/krzema12/github-actions-kotlin-dsl %}
 
@@ -15,9 +14,9 @@ Let me introduce you to an open-source project started by [Piotr Krzemiński](ht
 
 1) Edit the script in IntelliJ IDEA Community Edition which is free and awesome
 2) Put the script in the folder `.github/workflows`, make it executable
-3) Install Kotlin for example with `apt-get install kotlin`  to be able to compile and run the script
+3) [Install Kotlin](https://kotlinlang.org/docs/command-line.html)
 4) `github-actions-kotlin-dsl` is the library you use to build a GitHub Workflow object
-5) At the end you call `workflow.writeToFile()` 
+5) At the end, you call `workflow.writeToFile()` 
 6) which generates `.github/workflows/$NAME$.yaml`  which you can then run on GitHub Actions.
 
 You can see underlined in blue that the main components of a YAML workflow have a striaghtforward Kotlin equivalent: `workflow() Push() job() uses() run() GithubActionNameVxxx()`
@@ -37,7 +36,7 @@ The **main superpower** of a programmer is **her ability to automate almost ever
 
 Since that's precisely what GitHub Actions is for, all good right?
 
-Unfortunately **most people struggle to write a GitHub workflow solving their particular problem**:  And that's because YAML is bad programming language - see below.
+Unfortunately **most people struggle to write a GitHub workflow solving their particular problem**:  And that's because YAML is a bad programming language - see below.
 
 So instead we resort to **copy/paste programming**, trying to find someone that has already spent the time writing a workflow to solve a problem hopefully similar to ours.
 
