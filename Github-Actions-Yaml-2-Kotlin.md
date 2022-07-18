@@ -50,8 +50,7 @@ So what's the issue?
 
 ## Github's YAML is a Bad Programming Language
 
-<img width="667" alt="Screenshot 2022-07-08 at 16 47 03" src="https://user-images.githubusercontent.com/459464/178015819-c0c92baa-c813-43a5-8246-7ccff63399aa.png">
-
+![](https://res.cloudinary.com/practicaldev/image/fetch/s--Tafq_ecq--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_880/https://i.redd.it/aacoduk4wbb91.jpg)
 
 > Average YAML developer trying to get things done, loosing ten minutes or more between each iteration.
 
@@ -82,7 +81,11 @@ Therefore support in your IDE is quite poor. They do try to help but it's nowher
 
 Most importantly:
 
-> **GitHub Action's edit-compile-run feedback loop is super slow**
+## The edit-compile-run feedback loop is super slow
+
+<img width="667" alt="Screenshot 2022-07-08 at 16 47 03" src="https://user-images.githubusercontent.com/459464/178015819-c0c92baa-c813-43a5-8246-7ccff63399aa.png">
+
+
 
 What you can't see in the picture above is that the GitHub Actions YAML developer might be wasting 10 minutes or more for each iteration of her script!
 
