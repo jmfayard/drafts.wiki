@@ -1,3 +1,5 @@
+# Real developers don't use a git CLI. Instead they copy/paste from StackOverflow
+
 
 # [How do I undo the most recent local commits in Git?](https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git)
 
@@ -204,4 +206,119 @@ _1.1m views_
 Real answer is to never use git submodules
 
 _1.2m view_
+
+## [How do I "git clone" a repo, including its submodules?](https://stackoverflow.com/questions/3796927/how-do-i-git-clone-a-repo-including-its-submodules)
+
+Real answer is to never use git submodules
+
+_1.3m view_
+
+## [Make an existing Git branch track a remote branch?](https://stackoverflow.com/questions/520650/make-an-existing-git-branch-track-a-remote-branch)
+
+- `Find Action` > `Push`
+- Enter name of the branch you want to track
+
+_1.6m views_
+
+## [How do I delete a remote tag?](https://stackoverflow.com/questions/5480258/how-do-i-delete-a-remote-tag)
+
+Git view
+
+- Find commit with the tag **my-tag**
+- `Tag 'my-tag' ...`
+- `Delete`
+- `Delete on remote`
+
+_1.6m views_
+
+## [How to view the change history of a file using Git?](https://stackoverflow.com/questions/278192/view-the-change-history-of-a-file-using-git-versioning)
+
+`Find Action` > `Show History>
+
+_2.1m views_
+
+## [How do I stash only one file out of multiple files that have changed?](https://stackoverflow.com/questions/3040833/how-do-i-stash-only-one-file-out-of-multiple-files-that-have-changed)
+
+`Find Action` > `Shelve Changes` 
+
+_1.1m views_
+
+
+## [How do I get the current branch name in Git?](https://stackoverflow.com/questions/6245570/how-do-i-get-the-current-branch-name-in-git)
+
+It's in the IDE in the bottom-right corner.
+
+ _2.5m views_ 
+ 
+ Geez, so much for this one? 
+ WTF git?
+
+## [How do I get the hash for the current commit in Git?](https://stackoverflow.com/questions/949314/how-do-i-get-the-hash-for-the-current-commit-in-git)
+
+Git view
+
+- Select commit
+- `Copy reviesion number`
+
+Geez that's also a simple one.
+
+_1.2m views_
+
+## [How do I remove a directory from a Git repository?](https://stackoverflow.com/questions/6313126/how-do-i-remove-a-directory-from-a-git-repository)
+
+Delete repository and commit.
+
+_1.7m views_ !!
+
+## [How do I untrack a file from a Git repository?](https://stackoverflow.com/questions/2047465/how-do-i-delete-a-file-from-a-git-repository)
+
+That one is not in IDEA but [you can implement an External tool](https://youtrack.jetbrains.com/issue/IDEA-107359/Ability-to-remove-files-from-version-control#focus=Comments-27-4262410.0-0).
+
+_3.0m views_
+
+## [How do I fix a Git detached head?](https://stackoverflow.com/questions/10228760/how-do-i-fix-a-git-detached-head)
+
+Branches view
+
+- `New branch`
+
+_2.1m views_
+
+## [How to get just one file from another branch?](https://stackoverflow.com/questions/2364147/how-to-get-just-one-file-from-another-branch)
+
+`Find Action` > `Compare With Branch`
+
+_1.1m views_
+
+## [Why do I need to do `--set-upstream` all the time?](https://stackoverflow.com/questions/6089294/why-do-i-need-to-do-set-upstream-all-the-time)
+
+You don't in IntelliJ
+
+_1.2m views_
+
+## [What to do when git push requires username and password?](https://stackoverflow.com/questions/6565357/git-push-requires-username-and-password)
+Usually I need to [switch remote URLs from HTTPs to SSH](https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories#switching-remote-urls-from-https-to-ssh)
+
+`Find Action` > `Manage Remotes`
+
+_1.7m views_
+
+## [How to remove remote origin from a Git repository](https://stackoverflow.com/questions/16330404/how-to-remove-remote-origin-from-a-git-repository)
+
+`Find Action` > `Manage Remotes`
+
+_1.1m views_
+
+## [How to reword/reorder/merge/squash multiple commits?](https://stackoverflow.com/questions/1186535/how-do-i-modify-a-specific-commit)
+
+Git view
+
+- Select last relevant commit
+- `Interactively rebase from Here`
+
+_I actually did'nt know that one, it's very nice!_
+<img width="1235" alt="Rebasing_Commits_et_plugins_–___IdeaProjects_refreshVersions_patou" src="https://user-images.githubusercontent.com/459464/182011123-6599ee84-ba6f-41c7-b524-ec44ac83c1e3.png">
+
+__1.2m views
+
 
