@@ -1,7 +1,17 @@
-# Real developers don't use a git CLI. Instead they copy/paste from StackOverflow
+# Real Developers Don't Use a git GUI. Instead they Copy/Paste From StackOverflow
 
+40 git use cases problmeatic enough that they were stack-overflowed millions of times each 
 
-# [How do I undo the most recent local commits in Git?](https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git)
+... and their trivial solution in JetBrains IDEs: IntelliJ IDEA, Android Studio, WebStorm, PHPStorm, PyCharm, ReSharper Rider, CLion, RubyMine, AppCode, GoLand
+
+```toc
+```
+
+## Introduction
+
+TK
+
+## [How do I undo the most recent local commits in Git?](https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git)
 
 Git view:
 
