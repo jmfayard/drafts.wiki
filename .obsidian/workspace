@@ -9,7 +9,7 @@
         "state": {
           "type": "markdown",
           "state": {
-            "file": "shoot-yourself-feet.md",
+            "file": "RefreshVersions ♥️ Gradle Version Catalog.md",
             "mode": "source",
             "source": false
           }
@@ -70,7 +70,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "shoot-yourself-feet.md",
+                "file": "RefreshVersions ♥️ Gradle Version Catalog.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -88,8 +88,9 @@
     "width": 300,
     "collapsed": true
   },
-  "active": "99d7694bfef2a704",
+  "active": "891f18708cbb17e8",
   "lastOpenFiles": [
+    "shoot-yourself-feet.md",
     "Git-GUI-answers.md",
     "Github-Actions-Yaml-2-Kotlin.md",
     "review-github-wiki.md",
