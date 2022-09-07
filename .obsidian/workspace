@@ -9,7 +9,7 @@
         "state": {
           "type": "markdown",
           "state": {
-            "file": "RefreshVersions ♥️ Gradle Version Catalog.md",
+            "file": "the-problem-not-the-solution.md",
             "mode": "source",
             "source": false
           }
@@ -53,8 +53,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "2b0834729ca71dba",
@@ -70,7 +69,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "RefreshVersions ♥️ Gradle Version Catalog.md",
+                "file": "the-problem-not-the-solution.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -90,12 +89,12 @@
   },
   "active": "891f18708cbb17e8",
   "lastOpenFiles": [
+    "RefreshVersions ♥️ Gradle Version Catalog.md",
     "shoot-yourself-feet.md",
     "Git-GUI-answers.md",
     "Github-Actions-Yaml-2-Kotlin.md",
     "review-github-wiki.md",
     "Github Actions Yaml 2 Kotlin.md",
-    "RefreshVersions ♥️ Gradle Version Catalog.md",
     "Home.md"
   ]
 }
