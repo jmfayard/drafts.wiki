@@ -63,7 +63,7 @@ But **laziness** is one of the [3 great virtues of the programmer](https://bette
 
 1. Update Gradle with `./gradlew wrapper --gradle-version 7.5.1`  (_Versions Catalog is relatively new_)
 2. [Setup refreshVersions in your build](https://jmfayard.github.io/refreshVersions/setup/) or update to its latest release (_**refreshVersions** support for Versions Catalog is very new_).
-3. Run ``./gradlew refreshVersionsMigrate --mode=VersionCatalogAndVersionProperties``
+3. Run `./gradlew refreshVersionsMigrate --mode=VersionCatalogAndVersionProperties`
 4. See the generate catalog at `gradle/libs.versions.toml`
 5. See your `git diff` to check how your build has been migrated
 
