@@ -6,6 +6,7 @@ The Gradle plugin **refreshVersions** enhances that experience even more:
 - it can generate the version catalog and migrate your build files, if you don't use the version catalog yet
 - it can show available updates for all your dependencies inside `gradle/libs.versions.toml`
 
+If you already know what 
 {% embed https://github.com/jmfayard/refreshVersions %}
 
 ## What is a Gradle Version Catalog?
