@@ -10,8 +10,7 @@ With Gradle 7.4+, you can put your dependencies and versions in a central place:
 ## If you already use a Versions Catalog....
 
 Question: how do you find available updates for all your dependencies?
-There are solutions like lots of googling,, or ben manes's plugin, or dependabot.
-We think they aren't that great. Yes we are biased, but we wouldn't have started **refreshVersions** otherwise.
+There are solutions: lots of googling, Android Studio linting, Ben Manes's plugin, or dependabot. We think those solutions aren't that great. Yes we are biased, but we wouldn't have started **refreshVersions** otherwise.
 
 When we started **refreshVersions**, Versions Catalog wasn't a thing. People were storing dependencies in code (Kotlin or Groovy) and that was bad. So we invented an easily parsable file to contain your version: [`versions.properties`](https://jmfayard.github.io/refreshVersions/#centralize-your-dependencies-in-a-proper-file-format)
 
@@ -25,6 +24,8 @@ To do this:
 
 
 ```properties
+## File gradle/libs.versions.toml was updated by refreshVersions with available comments
+
 [versions]
 
 junit-junit    = "4.12"
@@ -40,13 +41,13 @@ guava = "com.google.guava:guava:30.0-jre"
 ##                  # available:31.0-jre"
 ```
 
-Select the text wisely and press the delete␡ key .
+␡ Select the text wisely and press the delete key.
 
 <img width="613" alt="image" src="https://user-images.githubusercontent.com/459464/177961207-d620470e-513a-44fb-b69a-dd189857df5a.png">
 
 Then **sync your build**.
 
-🎉 your dependencies are updated... provided you actually use `libs.guava` and `libs.junit` in your build.
+🎉 your dependencies are updated... _provided you actually use `libs.guava` and `libs.junit` in your build_.
 
 If you want to get rid of the remaining comments, use 
 `./gradlew refreshVersionsCleanup`
@@ -66,7 +67,7 @@ But **laziness** is one of the [3 great virtues of the programmer](https://bette
 4. See the generate catalog at `gradle/libs.versions.toml`
 5. See your `git diff` to check how your build has been migrated
 
-This is a big and nea feature, so if you have issues, [please provide feedback here](https://github.com/jmfayard/refreshVersions/discussions/592)
+This is a big and new feature, so if you have issues, [please provide feedback here](https://github.com/jmfayard/refreshVersions/discussions/592)
 
 > TLDR: RefreshVersions can now generate your Gradle Versions Catalog and update your build so that you use the dependencies defined here!
 
@@ -109,12 +110,12 @@ guava = "com.google.guava:guava:30.0-jre"
 
 ### Sync Gradle
 
-You can drink your coffee meanwhile ☕️
+☕️ You can drink your coffee meanwhile.
 
 ### You can now use the libraries like this in `**/build.gradle(.kts)`
 
 ```kotlin
-// features/☕️/build.gradle.kts
+// **/build.gradle.kts
 
 implementation {
    implementation(libs.guava)
@@ -122,6 +123,7 @@ implementation {
 }
 ```
 
+There is more to it, but you now know the basics.
 
 ## FAQ: Are You Giving Up on the `versions.properties` File ?
 
@@ -133,9 +135,9 @@ For now, we are *adding* *support* for Gradle Version Catalog, we are not deprec
 
 Part of the reason is historical, we were there before Version Catalog was a thing, and we still want to support people on Gradle < 7.4.
 
-But the more important reason is that we think our embedded Dependency Notations are really cool.
+But the more important reason is that we want to keep using our embedded Dependency Notations for popular libraries instead of googling stuff and putting it in the `libs.versions.toml`.
 
-If you haven't use them yet, have a look at
+We think our Dependencies Notations are really cool, and if you haven't use them yet, look here:
 - https://jmfayard.github.io/refreshVersions/dependencies-notations/
 - https://jmfayard.github.io/refreshVersions/add-dependencies/
 - or this video https://www.youtube.com/watch?v=VhYERonB8co
@@ -149,4 +151,4 @@ If you haven't use them yet, have a look at
 - [Github: refreshVersions](https://github.com/jmfayard/refreshVersions)
 - [refreshVersions website](https://jmfayard.github.io/refreshVersions/)
 
-That's all I've got friends!
+C'est tout pour aujourd'hui, merci!
