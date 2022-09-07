@@ -2,24 +2,20 @@
 
 With Gradle 7.4+, you can put your dependencies and versions in a central place: `gradle/libs.versions.toml`. 
 
-The Gradle plugin **refreshVersions** enhances that experience even more:
+[**refreshVersions**](https://github.com/jmfayard/refreshVersions ) is a Gradle plugin that provides two additional (cool) features: 
 - it can generate the version catalog and migrate your build files, if you don't use the version catalog yet
 - it can show available updates for all your dependencies inside `gradle/libs.versions.toml`
-
-> If you don't know yet what Gradle Version Catalog is, jump to the last paragraph
-
-{% embed https://github.com/jmfayard/refreshVersions %}
 
 
 ## If you already use a Versions Catalog....
 
 Question: how do you find available updates for all your dependencies?
-There are solutions like lots of googling or ben manes plugin, or dependabot.
-But we started **refreshVersions** because we think they aren't that great.
+There are solutions like lots of googling,, or ben manes's plugin, or dependabot.
+We think they aren't that great. Yes we are biased, but we wouldn't have started **refreshVersions** otherwise.
 
-Now when we started **refreshVersions**, the Versions Catalog weren't a thing, so we invented an easily parsable file (not Kotlin or Groovy code!) to contain your version: [`versions.properties`](https://jmfayard.github.io/refreshVersions/#centralize-your-dependencies-in-a-proper-file-format)
+When we started **refreshVersions**, Versions Catalog wasn't a thing. People were storing dependencies in code (Kotlin or Groovy) and that was bad. So we invented an easily parsable file to contain your version: [`versions.properties`](https://jmfayard.github.io/refreshVersions/#centralize-your-dependencies-in-a-proper-file-format)
 
-Gradle Versions Catalog basically follow the same idea **and we are happy to directly support it in refreshVersions**.
+Gradle Versions Catalog basically follows the same idea **and we are happy to directly support it in refreshVersions**.
 
 To do this:
 
@@ -28,7 +24,7 @@ To do this:
 3. Edit the updated `gradle/libs.versions.toml` file
 
 
-```
+```properties
 [versions]
 
 junit-junit    = "4.12"
@@ -47,6 +43,10 @@ guava = "com.google.guava:guava:30.0-jre"
 Select the text wisely and press the delete␡ key .
 
 <img width="613" alt="image" src="https://user-images.githubusercontent.com/459464/177961207-d620470e-513a-44fb-b69a-dd189857df5a.png">
+
+Then **sync your build**.
+
+🎉 your dependencies are updated... provided you actually use `libs.guava` and `libs.junit` in your build.
 
 If you want to get rid of the remaining comments, use 
 `./gradlew refreshVersionsCleanup`
