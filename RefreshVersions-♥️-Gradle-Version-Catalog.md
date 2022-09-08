@@ -28,17 +28,17 @@ To do this:
 
 [versions]
 
-junit-junit    = "4.12"
-## # available = "4.13"  
-## # available = "4.13.1"
+junit-junit = "4.12"
+##       ⬆ = "4.13"  
+##       ⬆ = "4.13.1"
 
 [libraries]
 
 junit = { group = "junit", name = "junit", version.ref = "junit-junit" }
 
 guava = "com.google.guava:guava:30.0-jre"
-##                  # available:31.0-android"  
-##                  # available:31.0-jre"
+##                          ⬆ :31.0-android"  
+##                          ⬆ :31.0-jre"
 ```
 
 ␡ Select the text wisely and press the delete key.
