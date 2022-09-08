@@ -43,7 +43,7 @@ guava = "com.google.guava:guava:30.0-jre"
 
 ␡ Select the text wisely and press the delete key.
 
-<img width="613" alt="image" src="https://user-images.githubusercontent.com/459464/177961207-d620470e-513a-44fb-b69a-dd189857df5a.png">
+![](https://share.cleanshot.com/LODU27+)
 
 Then **sync your build**.
 
