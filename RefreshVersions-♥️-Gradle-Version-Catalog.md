@@ -3,8 +3,8 @@
 With Gradle 7.4+, you can put your dependencies and versions in a central place: `gradle/libs.versions.toml`. 
 
 [**refreshVersions**](https://github.com/jmfayard/refreshVersions ) is a Gradle plugin that provides two additional (cool) features: 
-- it can generate the version catalog and migrate your build files, if you don't use the version catalog yet
-- it can show available updates for all your dependencies inside `gradle/libs.versions.toml`
+- it can generate the version catalog and migrate your build files, if you don't use the versions catalog yet
+- it can show available updates for all your dependencies right inside the `gradle/libs.versions.toml` file
 
 
 ## If you already use a Versions Catalog....
