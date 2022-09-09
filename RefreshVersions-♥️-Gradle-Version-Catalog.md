@@ -12,9 +12,9 @@ With Gradle 7.4+, you can put your dependencies and versions in a central place:
 Question: how do you find available updates for all your dependencies?
 There are solutions: lots of googling, Android Studio linting, Ben Manes's plugin, or dependabot. We think those solutions aren't that great. Yes we are biased, but we wouldn't have started **refreshVersions** otherwise.
 
-When we started **refreshVersions**, Versions Catalog wasn't a thing. People were storing dependencies in code (Kotlin or Groovy) and that was bad. So we invented an easily parsable file to contain your version: [`versions.properties`](https://jmfayard.github.io/refreshVersions/#centralize-your-dependencies-in-a-proper-file-format)
+When we started **refreshVersions**, Versions Catalog wasn't a thing. People were storing dependencies in code (Kotlin or Groovy) and that was bad. So we invented an easily parsable file to contain your versions: [`versions.properties`](https://jmfayard.github.io/refreshVersions/#centralize-your-dependencies-in-a-proper-file-format)
 
-Gradle Versions Catalog basically follows the same idea **and we are happy to directly support it in refreshVersions**.
+Gradle Versions Catalogs basically follow the same idea **and we are happy to directly support it in refreshVersions**.
 
 To do this:
 
