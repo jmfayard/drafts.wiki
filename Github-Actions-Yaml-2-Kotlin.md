@@ -1,8 +1,7 @@
 # GitHub Actions: a New Hope in YAML Wasteland
-
 The **main superpower** of a programmer is **her ability to automate almost everything.** That's where GitHub Actions shines... **if** you can write with confidence a **GitHub Workflow** in **YAML** to solve **your particular problem.** That's a big **if**. But if you can't, there is still **hope**.
 
-Let me introduce you to an open-source project started by [Piotr Krzemiński](https://github.com/krzema12) and to which I contributed a lot in the last months 👨🏻‍💻
+Let me introduce you to an open-source project started by Piotr Krzemiński and to which I contributed a lot in the last months 👨🏻‍💻
 
 {% embed https://github.com/krzema12/github-actions-kotlin-dsl %}
 
@@ -15,9 +14,9 @@ Let me introduce you to an open-source project started by [Piotr Krzemiński](ht
 
 1) Edit the script in IntelliJ IDEA Community Edition which is free and awesome
 2) Put the script in the folder `.github/workflows`, make it executable
-3) Install Kotlin for example with `apt-get install kotlin`  to be able to compile and run the script
+3) [Install Kotlin](https://kotlinlang.org/docs/command-line.html)
 4) `github-actions-kotlin-dsl` is the library you use to build a GitHub Workflow object
-5) At the end you call `workflow.writeToFile()` 
+5) At the end, you call `workflow.writeToFile()` 
 6) which generates `.github/workflows/$NAME$.yaml`  which you can then run on GitHub Actions.
 
 You can see underlined in blue that the main components of a YAML workflow have a striaghtforward Kotlin equivalent: `workflow() Push() job() uses() run() GithubActionNameVxxx()`
@@ -37,7 +36,7 @@ The **main superpower** of a programmer is **her ability to automate almost ever
 
 Since that's precisely what GitHub Actions is for, all good right?
 
-Unfortunately **most people struggle to write a GitHub workflow solving their particular problem**:  And that's because YAML is bad programming language - see below.
+Unfortunately **most people struggle to write a GitHub workflow solving their particular problem**:  And that's because YAML is a bad programming language - see below.
 
 So instead we resort to **copy/paste programming**, trying to find someone that has already spent the time writing a workflow to solve a problem hopefully similar to ours.
 
@@ -51,8 +50,7 @@ So what's the issue?
 
 ## Github's YAML is a Bad Programming Language
 
-<img width="667" alt="Screenshot 2022-07-08 at 16 47 03" src="https://user-images.githubusercontent.com/459464/178015819-c0c92baa-c813-43a5-8246-7ccff63399aa.png">
-
+![](https://res.cloudinary.com/practicaldev/image/fetch/s--Tafq_ecq--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_880/https://i.redd.it/aacoduk4wbb91.jpg)
 
 > Average YAML developer trying to get things done, loosing ten minutes or more between each iteration.
 
@@ -83,7 +81,11 @@ Therefore support in your IDE is quite poor. They do try to help but it's nowher
 
 Most importantly:
 
-> **GitHub Action's edit-compile-run feedback loop is super slow**
+## The edit-compile-run feedback loop is super slow
+
+<img width="667" alt="Screenshot 2022-07-08 at 16 47 03" src="https://user-images.githubusercontent.com/459464/178015819-c0c92baa-c813-43a5-8246-7ccff63399aa.png">
+
+
 
 What you can't see in the picture above is that the GitHub Actions YAML developer might be wasting 10 minutes or more for each iteration of her script!
 
